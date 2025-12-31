@@ -1,0 +1,108 @@
+# AI TASK PROMPT — Simple Command-Controlled Mineflayer Bot
+
+You are an experienced Mineflayer developer.  
+Build a **simple, reliable, command-driven Minecraft bot** (Java Edition) focused on **following players, authenticating, and obeying commands**.
+
+This is NOT a complex AI — it should be predictable, fast, and easy to control.
+
+---
+
+## Core Goals (Must-Have)
+
+### 1️⃣ Following & Movement
+- Follow a player by username
+- Follow the command sender (“follow me”)
+- Walk to coordinates
+- Stop following / stop moving immediately
+- Maintain configurable follow distance
+- Recover if stuck or teleported
+
+Commands:
+- `!follow me`
+- `!follow <player>`
+- `!come`
+- `!walk <x> <y> <z>`
+- `!stop`
+
+---
+
+### 2️⃣ Register / Login Support
+- Detect `/register` and `/login` prompts via chat
+- Configurable auth commands:
+  - `/register <password> <password>`
+  - `/login <password>`
+- Delay before sending auth commands
+- Retry on failure
+- Per-server auth config
+
+---
+
+### 3️⃣ Command Obedience
+- In-game chat command control
+- Command prefix (e.g. `!`)
+- Whitelisted usernames only
+- New command instantly cancels current action
+- Clear logging of current task/state
+
+Example commands:
+- `!follow me`
+- `!follow Steve`
+- `!stop`
+- `!status`
+- `!jump`
+- `!look 1/2/3/4 (diffrent sides)`
+
+---
+
+### 4️⃣ GUI Interaction
+- Detect when a GUI opens
+- Click GUI slots by:
+  - Slot number
+  - Item name
+  - GUI title
+- Support common server menus:
+  - NPC dialogs
+  - Server selectors
+  - Confirmation menus
+- Configurable click delays
+- Simple click sequences (step-by-step)
+
+Example:
+- Click “Survival”
+- Click “Confirm”
+- Close GUI
+
+---
+
+## Technical Stack
+- Node.js ≥ 18
+- JavaScript
+- mineflayer
+- mineflayer-pathfinder
+
+---
+
+## Architecture Requirements
+- Simple modular structure
+- One responsibility per file
+- No hardcoded values
+- Config-driven behavior
+- Async-safe logic
+- Easy to extend commands
+
+---
+
+## Suggested Project Structure
+
+/src
+bot.js // create bot, handle events
+movement.js // follow, walk, stop
+commands.js // chat command parsing
+auth.js // register/login handling
+gui.js // window & slot clicking
+config.js
+/config
+default.json
+index.js
+
+The gui should look elegant and nice. dont use crappy stuff like tkinkter
